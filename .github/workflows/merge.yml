@@ -128,9 +128,9 @@ jobs:
         id: extract-coverage
         run: |
           if [ -f "coverage/lcov.info" ]; then
-            sudo apt-get update && sudo apt-get install -y lcov
-            COVERAGE=$(lcov --summary coverage/lcov.info 2>&1 | grep -oP 'lines......: \K[0-9.]+' | head -1 || echo "0")
-            COVERAGE=$(printf "%.0f" "$COVERAGE")
+            # Line coverage straight from lcov.info (LH lines hit / LF lines found): no lcov install, whose summary
+            # format changed in 2.4 and broke the old grep.
+            COVERAGE=$(awk -F: '/^LF:/ {found += $2} /^LH:/ {hit += $2} END {print (found ? int(hit * 100 / found + 0.5) : 0)}' coverage/lcov.info)
             
             if [ "$COVERAGE" -ge 80 ]; then COVERAGE_COLOR="brightgreen"
             elif [ "$COVERAGE" -ge 60 ]; then COVERAGE_COLOR="yellow"
