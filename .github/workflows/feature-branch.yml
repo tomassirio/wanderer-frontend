@@ -54,8 +54,10 @@ jobs:
       registry-username: ${{ github.actor }}
       registry-password: ${{ secrets.GITHUB_TOKEN }}
 
+  # wanderer-dev is not deployed (it has no Secrets in turing-pi-server); repo variable DEPLOY_DEV=true turns it back on.
   deploy-to-dev:
     needs: publish-test-images
+    if: vars.DEPLOY_DEV == 'true'
     uses: ./.github/workflows/helm-deploy.yml
     with:
       environment: dev
@@ -64,5 +66,4 @@ jobs:
     secrets:
       TWINGATE_SERVICE_KEY: ${{ secrets.TWINGATE_SERVICE_KEY }}
       KUBECONFIG_CONTENT: ${{ secrets.KUBECONFIG_CONTENT }}
-      GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
 

@@ -8,16 +8,17 @@ Helm chart for deploying the Wanderer Frontend with nginx reverse proxy to inter
 ```bash
 helm upgrade --install wanderer-frontend-dev ./chart \
   --namespace wanderer-dev \
-  --set nameSuffix=-dev \
-  --set application.googleMapsApiKey="YOUR_API_KEY"
+  --set nameSuffix=-dev
 ```
 
 ### Production
 ```bash
 helm upgrade --install wanderer-frontend ./chart \
-  --namespace wanderer \
-  --set application.googleMapsApiKey="YOUR_API_KEY"
+  --namespace wanderer
 ```
+
+The Google Maps key (`GOOGLE_MAPS_API_KEY`) comes from Secret `wanderer-frontend<suffix>-env`, which
+turing-pi-server's cluster-secrets chart makes from sops (`apps.<namespace>` in config/secrets/secrets.yaml).
 
 ## Architecture
 
