@@ -23,9 +23,7 @@ on:
       KUBECONFIG_CONTENT:
         description: 'Base64 encoded kubeconfig file'
         required: true
-      GOOGLE_MAPS_API_KEY:
-        description: 'Google Maps API Key'
-        required: true
+      # GOOGLE_MAPS_API_KEY is in Secret wanderer-frontend<suffix>-env (turing-pi-server, sops).
 
 jobs:
   deploy:
@@ -105,7 +103,6 @@ jobs:
             --set service.port=${{ steps.config.outputs.service-port }} \
             --set image.tag="${{ inputs.image-tag }}" \
             --set image.pullPolicy="Always" \
-            --set application.googleMapsApiKey="${{ secrets.GOOGLE_MAPS_API_KEY }}" \
             --set application.commandBaseUrl="${{ steps.config.outputs.command-url }}" \
             --set application.queryBaseUrl="${{ steps.config.outputs.query-url }}" \
             --set application.authBaseUrl="${{ steps.config.outputs.auth-url }}" \
